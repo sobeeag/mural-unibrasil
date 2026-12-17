@@ -1,0 +1,200 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Mural de eventos · UniBrasil</title>
+<meta name="robots" content="noindex">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#06131d);--ink:light-dark(#051C2C,#eef5f8);--mute:light-dark(#5b6b77,#9fb3c0);--line:light-dark(#dde8ee,#1b3447);--card:light-dark(#f2f7fa,#0d2232);--band:#051C2C;--acc:#99D6EB;--acc-ink:#051C2C;--link:light-dark(#051C2C,#99D6EB)}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "DM Sans",system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{line-height:1.05;margin:0}
+button,input{font:inherit}
+button{cursor:pointer;min-height:44px;border-radius:10px;border:1px solid var(--line);background:var(--card);color:var(--ink);padding:0 16px;font-weight:500}
+button:focus-visible,input:focus-visible,a:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+input{min-height:44px;font-size:16px;border-radius:10px;padding:0 12px;width:100%}
+.wrap{max-width:1240px;margin:0 auto;padding:0 clamp(16px,4vw,32px)}
+[hidden]{display:none!important}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+
+header{background:var(--band);color:#fff}
+header .wrap{display:flex;flex-wrap:wrap;align-items:end;justify-content:space-between;gap:16px;padding-block:28px 24px}
+header h1{font-size:clamp(32px,6vw,48px);font-weight:700;letter-spacing:-.02em}
+header p{margin:6px 0 0;color:#c9dbe5}
+header input{background:#0d2b40;border:1px solid #1d4058;color:#fff;width:min(260px,100%)}
+header input::placeholder{color:#9fb6c4}
+.logo{height:44px;display:inline-flex;align-items:center;margin-bottom:14px}
+.logo.has-img{background:#fff;border-radius:10px;padding:6px 12px}
+.logo img{height:100%;width:auto;max-width:180px;object-fit:contain;display:block}
+.logo span{color:#fff;font-weight:700;font-size:30px;letter-spacing:-.03em;line-height:1}.logo em{font-style:normal;color:var(--acc)}
+.tools{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+.tools a{color:#fff;font-size:14px;font-weight:500}
+@media(max-width:640px){header .wrap{flex-direction:column;align-items:stretch;padding-block:20px}.tools{flex-direction:column;align-items:stretch}header input{width:100%}}
+
+main{padding-block:28px 64px}
+.status{color:var(--mute);padding:40px 0;text-align:center}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(280px,100%),1fr));gap:20px}
+.ev{display:block;text-align:left;padding:0;border:0;background:none;border-radius:16px;min-height:0;color:inherit;width:100%}
+.cover{aspect-ratio:4/3;border-radius:16px;overflow:hidden;background:var(--card);position:relative;display:grid;grid-template-columns:2fr 1fr;grid-template-rows:1fr 1fr;gap:3px}
+.cover>img{width:100%;height:100%;object-fit:cover;display:block;background:var(--line)}
+.cover>img:first-child{grid-row:1/3}
+.cover.one{grid-template-columns:1fr}
+.cover .empty{grid-column:1/-1;grid-row:1/3;display:grid;place-items:center;color:var(--mute);font-size:14px}
+.date{position:absolute;left:12px;top:12px;background:var(--acc);color:#051C2C;border-radius:10px;padding:6px 10px;text-align:center;line-height:1.05;font-weight:700}
+.date b{display:block;font-size:22px}.date span{font-size:12px}
+.meta{padding:12px 2px 0}
+.meta h3{font-size:19px}
+.meta p{margin:4px 0 0;color:var(--mute);font-size:14px}
+.sec{font-size:15px;color:var(--mute);margin:8px 0 14px}
+.sec:not(:first-child){margin-top:40px}
+
+#event{padding-block:24px 64px}
+.back{background:none;border:0;padding:0;color:var(--mute)}
+.evhead{margin:8px 0 24px}
+.evhead h2{font-size:clamp(28px,5vw,44px);letter-spacing:-.02em}
+.evhead p{margin:8px 0 0;color:var(--mute)}
+.evhead a{color:var(--link);font-weight:500}
+.gal{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:8px}
+@media(min-width:1000px){.gal{grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:12px}}
+@media(max-width:640px){.gal{grid-template-columns:repeat(2,minmax(0,1fr));gap:6px}}
+.m{position:relative;aspect-ratio:1;border-radius:10px;overflow:hidden;background:var(--card);border:0;padding:0;min-height:0}
+.m img{width:100%;height:100%;object-fit:cover;display:block}
+.m .play{position:absolute;left:8px;bottom:8px;background:rgba(0,0,0,.6);color:#fff;border-radius:999px;font-size:12px;padding:3px 9px}
+
+.lb{position:fixed;inset:0;background:rgba(3,16,26,.95);z-index:50;display:grid;grid-template-rows:auto 1fr auto;color:#fff}
+.lb .top{display:flex;justify-content:space-between;align-items:center;padding:10px 12px;gap:10px}
+.lb .top span{font-size:14px;color:#cfc6dc;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.lb .top a{color:#fff;font-size:14px}
+.lb button{background:rgba(255,255,255,.12);border-color:transparent;color:#fff}
+.lb .stage{display:grid;place-items:center;padding:0 8px;overflow:hidden}
+.lb .stage img{max-width:100%;max-height:100%;object-fit:contain;border-radius:6px}
+.lb .stage iframe{width:min(100%,1100px);height:100%;max-height:80vh;border:0;border-radius:6px;background:#000}
+.lb .nav{display:flex;justify-content:center;gap:12px;padding:12px}
+footer{color:var(--mute);font-size:13px;padding:0 0 32px}
+</style>
+</head>
+<body>
+<header>
+  <div class="wrap">
+    <div>
+      <div class="logo"><img id="logoImg" src="logo.png" alt="Sobé" hidden><span id="logoTxt">sob<em>é</em></span></div>
+      <h1>Mural de eventos</h1>
+      <p id="sub">Fotos e vídeos de cada evento, organizados por data.</p>
+    </div>
+    <div class="tools">
+      <input id="q" type="search" placeholder="Buscar evento" aria-label="Buscar evento">
+    </div>
+  </div>
+</header>
+
+<main class="wrap" id="list">
+  <div class="status" id="status">Carregando o mural…</div>
+  <div id="groups"></div>
+</main>
+
+<section class="wrap" id="event" hidden>
+  <button class="back" id="back">← Todos os eventos</button>
+  <div class="evhead">
+    <h2 id="evName"></h2>
+    <p id="evInfo"></p>
+  </div>
+  <div class="gal" id="gal"></div>
+  <p class="status" id="galEmpty" hidden>Nenhuma foto ou vídeo neste evento ainda.</p>
+</section>
+
+<footer class="wrap" id="foot"></footer>
+
+<div class="lb" id="lb" hidden role="dialog" aria-modal="true" aria-label="Visualizador">
+  <div class="top"><span id="lbCap"></span><span style="display:flex;gap:12px;align-items:center"><a id="lbOpen" target="_blank" rel="noopener">Abrir no Drive</a><button id="lbClose">Fechar</button></span></div>
+  <div class="stage" id="lbStage"></div>
+  <div class="nav"><button id="lbPrev">← Anterior</button><button id="lbNext">Próxima →</button></div>
+</div>
+
+<script>
+{
+const $=i=>document.getElementById(i);
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const MES=['jan','fev','mar','abr','mai','jun','jul','ago','set','out','nov','dez'];
+const parseD=s=>{const m=/^(\d{4})-(\d{2})-(\d{2})$/.exec(s||'');return m?{y:+m[1],mo:+m[2],d:+m[3]}:null};
+const longD=s=>{const p=parseD(s);return p?new Date(p.y,p.mo-1,p.d).toLocaleDateString('pt-BR',{weekday:'long',day:'numeric',month:'long',year:'numeric'}):''};
+const todayS=()=>{const t=new Date();return `${t.getFullYear()}-${String(t.getMonth()+1).padStart(2,'0')}-${String(t.getDate()).padStart(2,'0')}`};
+const safeId=s=>/^[\w-]+$/.test(s||'')?s:'';
+const thumb=(id,w=600)=>`https://drive.google.com/thumbnail?id=${encodeURIComponent(id)}&sz=w${w}`;
+const fileUrl=id=>`https://drive.google.com/file/d/${encodeURIComponent(id)}/view`;
+let events=[],cur=null,list=[],lbI=0;
+
+// Logo: usa logo.png do repositório, se existir
+$('logoImg').addEventListener('load',()=>{$('logoImg').hidden=false;$('logoTxt').hidden=true;$('logoImg').parentNode.classList.add('has-img')});
+
+function renderList(){
+  const q=$('q').value.trim().toLowerCase(),t=todayS();
+  const l=events.filter(e=>!q||(e.nome+' '+(e.local||'')).toLowerCase().includes(q)).sort((a,b)=>(b.data||'').localeCompare(a.data||'')||b.midias.length-a.midias.length);
+  const next=l.filter(e=>e.data&&e.data>=t).reverse(),past=l.filter(e=>!(e.data&&e.data>=t));
+  const card=e=>{
+    const ms=[...e.midias].reverse(),shown=ms.slice(0,3),p=parseD(e.data);
+    const th=shown.length?shown.map(m=>`<img src="${esc(thumb(m.id,shown.length>1?500:900))}" alt="" loading="lazy" referrerpolicy="no-referrer">`).join(''):'<div class="empty">Sem mídias ainda</div>';
+    const nF=ms.filter(m=>m.tipo!=='video').length,nV=ms.length-nF;
+    const cnt=[nF?`${nF} foto${nF>1?'s':''}`:'',nV?`${nV} vídeo${nV>1?'s':''}`:''].filter(Boolean).join(' · ')||'Nenhuma mídia';
+    return `<button class="ev" data-id="${esc(e.id)}"><div class="cover${shown.length===1?' one':''}">${th}${p?`<div class="date"><b>${p.d}</b><span>${MES[p.mo-1]} ${p.y}</span></div>`:''}</div><div class="meta"><h3>${esc(e.nome)}</h3><p>${esc([p?'':'Data a definir',e.local,cnt].filter(Boolean).join(' · '))}</p></div></button>`;
+  };
+  const sec=(h,a)=>a.length?`<h2 class="sec">${h}</h2><div class="grid">${a.map(card).join('')}</div>`:'';
+  $('groups').innerHTML=sec('Próximos e hoje',next)+sec(next.length?'Eventos anteriores':'Eventos',past);
+  $('status').hidden=!!l.length;
+  $('status').textContent=events.length?'Nenhum evento encontrado para essa busca.':'Nenhum evento ainda.';
+}
+
+function renderEvent(){
+  const e=events.find(x=>x.id===cur);if(!e)return go('');
+  $('evName').textContent=e.nome;
+  const info=$('evInfo');info.textContent=[longD(e.data)||'Data a definir',e.local].filter(Boolean).join(' · ');
+  if(/^https:\/\//.test(e.drive||'')){const a=document.createElement('a');a.href=e.drive;a.target='_blank';a.rel='noopener';a.textContent='Abrir pasta no Drive';info.append(document.createElement('br'),a)}
+  list=e.midias;
+  $('gal').innerHTML=list.map((m,i)=>`<button class="m" data-i="${i}" aria-label="${esc(m.nome)}"><img src="${esc(thumb(m.id,500))}" alt="" loading="lazy" referrerpolicy="no-referrer">${m.tipo==='video'?'<span class="play">▶ vídeo</span>':''}</button>`).join('');
+  $('galEmpty').hidden=!!list.length;
+}
+
+function go(id){
+  cur=id||null;
+  try{history.replaceState(null,'',id?'#ev-'+id:location.pathname+location.search)}catch{}
+  $('list').hidden=!!cur;$('event').hidden=!cur;
+  cur?renderEvent():renderList();scrollTo(0,0);
+}
+function fromHash(){const m=/^#ev-([\w-]+)$/.exec(location.hash);if(m&&events.some(e=>e.id===m[1]))go(m[1]);else if(!m&&cur)go('')}
+
+$('groups').addEventListener('click',ev=>{const b=ev.target.closest('.ev');if(b)go(b.dataset.id)});
+$('back').addEventListener('click',()=>go(''));
+$('q').addEventListener('input',renderList);
+addEventListener('hashchange',fromHash);
+
+function openLb(i){lbI=i;$('lb').hidden=false;drawLb();$('lbClose').focus()}
+function drawLb(){
+  const m=list[lbI];if(!m)return closeLb();
+  const st=$('lbStage');st.textContent='';
+  if(m.tipo==='video'){const f=document.createElement('iframe');f.src=`https://drive.google.com/file/d/${encodeURIComponent(m.id)}/preview`;f.allow='autoplay; fullscreen';f.allowFullscreen=true;st.append(f)}
+  else{const im=document.createElement('img');im.referrerPolicy='no-referrer';im.src=thumb(m.id,2000);im.alt=m.nome||'';st.append(im)}
+  $('lbCap').textContent=`${lbI+1} de ${list.length} · ${m.nome||''}`;$('lbOpen').href=fileUrl(m.id);
+  $('lbPrev').disabled=lbI===0;$('lbNext').disabled=lbI===list.length-1;
+}
+function closeLb(){$('lb').hidden=true;$('lbStage').textContent=''}
+$('gal').addEventListener('click',ev=>{const b=ev.target.closest('.m');if(b)openLb(+b.dataset.i)});
+$('lbClose').addEventListener('click',closeLb);
+$('lbPrev').addEventListener('click',()=>{if(lbI>0){lbI--;drawLb()}});
+$('lbNext').addEventListener('click',()=>{if(lbI<list.length-1){lbI++;drawLb()}});
+addEventListener('keydown',ev=>{if($('lb').hidden)return;if(ev.key==='Escape')closeLb();if(ev.key==='ArrowLeft')$('lbPrev').click();if(ev.key==='ArrowRight')$('lbNext').click()});
+let tx=null;$('lbStage').addEventListener('touchstart',e=>{tx=e.touches[0].clientX},{passive:true});
+$('lbStage').addEventListener('touchend',e=>{if(tx==null)return;const d=e.changedTouches[0].clientX-tx;tx=null;if(Math.abs(d)>50)(d<0?$('lbNext'):$('lbPrev')).click()});
+
+fetch('data.json?'+Date.now()).then(r=>r.json()).then(d=>{
+  events=(d.eventos||[]).map(e=>({...e,id:safeId(e.id),midias:(e.midias||[]).filter(m=>safeId(m.id)).map(m=>({...m,id:safeId(m.id)}))})).filter(e=>e.id);
+  const tot=events.reduce((s,e)=>s+e.midias.length,0);
+  $('sub').textContent=`${events.length} evento${events.length!==1?'s':''} · ${tot} mídia${tot!==1?'s':''}`;
+  if(d.atualizado){const t=new Date(d.atualizado);if(!isNaN(t))$('foot').textContent='Atualizado em '+t.toLocaleString('pt-BR',{dateStyle:'short',timeStyle:'short'})}
+  renderList();fromHash();
+}).catch(()=>{$('status').textContent='Não foi possível carregar o mural. Tente recarregar a página.'});
+}
+</script>
+</body>
+</html>
