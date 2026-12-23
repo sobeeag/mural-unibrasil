@@ -10,7 +10,13 @@ cada subpasta é um evento, e tudo o que entra nela aparece no mural.
 - `eventos.json`: data e local de cada evento (opcional)
 - `logo.png`: coloque a logo aqui (opcional; sem ela aparece "sobé" escrito)
 
-## Configuração (uma vez)
+## Como o mural se atualiza
+
+Todo dia às 17h47 (Brasília), a sincronização do Claude lê a pasta do Drive
+pelo conector e roda `montar_data.py`, que regrava o `data.json` e faz o push.
+Não precisa de chave de API.
+
+## Alternativa: atualização pelo próprio GitHub (opcional)
 
 1. **Chave do Google**: no Google Cloud Console, ative a *Google Drive API*
    e crie uma *chave de API* (Credenciais › Criar credenciais › Chave de API).

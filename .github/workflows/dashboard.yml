@@ -1,12 +1,13 @@
 name: Atualizar mural
 
 on:
-  schedule:
-    # horários em UTC (Brasília = UTC-3): 07h, 12h, 17h e 22h
-    - cron: "0 10 * * *"
-    - cron: "0 15 * * *"
-    - cron: "0 20 * * *"
-    - cron: "0 1 * * *"
+  # Os horários abaixo só são necessários se você cadastrar a GOOGLE_API_KEY.
+  # Sem chave, quem atualiza o data.json é a sincronização diária do Claude.
+  # schedule:
+  #   - cron: "0 10 * * *"
+  #   - cron: "0 15 * * *"
+  #   - cron: "0 20 * * *"
+  #   - cron: "0 1 * * *"
   workflow_dispatch:
 
 permissions:
@@ -29,7 +30,12 @@ jobs:
       - name: Gerar data.json a partir do Drive
         env:
           GOOGLE_API_KEY: ${{ secrets.GOOGLE_API_KEY }}
-        run: python gerar_mural.py
+        run: |
+          if [ -z "$GOOGLE_API_KEY" ]; then
+            echo "Sem GOOGLE_API_KEY: o data.json é atualizado pela sincronização do Claude. Nada a fazer aqui."
+            exit 0
+          fi
+          python gerar_mural.py
 
       - name: Publicar se mudou
         run: |
